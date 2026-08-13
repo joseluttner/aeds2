@@ -3,3 +3,11 @@ a.out
 *.swp
 .DS_Store
 *.dSYM/
+a.out
+*.out
+*.in
+pub.in
+pub.out
+*.swp
+.DS_Store
+*.dSYM/
