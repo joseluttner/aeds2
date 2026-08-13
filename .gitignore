@@ -1,0 +1,5 @@
+a.out
+*.out
+*.swp
+.DS_Store
+*.dSYM/
