@@ -11,3 +11,4 @@ pub.out
 *.swp
 .DS_Store
 *.dSYM/
+*.class
