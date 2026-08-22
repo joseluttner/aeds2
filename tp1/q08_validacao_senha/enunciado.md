@@ -1,0 +1,14 @@
+# Questão 8 — Validação de Senha
+
+**Tipo exigido:** iterativo
+
+Crie um método **iterativo** que recebe uma string como parâmetro e retorna
+true se a string é uma senha válida, ou false caso contrário. Uma senha é
+considerada válida se contém pelo menos 8 caracteres, incluindo pelo menos
+uma letra maiúscula, uma letra minúscula, um número e um caractere especial
+(por exemplo, !, @, #, etc.).
+
+Na saída padrão, para cada linha de entrada, escreva uma linha de saída com
+SIM/NÃO indicando se a senha é válida.
+
+Exemplo: se a entrada for "Senha123!", a saída deve ser SIM.

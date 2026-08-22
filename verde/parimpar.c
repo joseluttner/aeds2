@@ -13,11 +13,12 @@ int main(){
 	scanf("%d",&n);
 	for(int i=0;i<n;i++){
 	int x;
-	scanf("%d";&x);
+	scanf("%d",&x);
 	if(parimpar(x)==0){
-		printf("PAR");
+		printf("PAR\n");
 	}
-	else{(printf("IMPAR");
+	else{
+		printf("IMPAR\n");
 			}
 	}
 
