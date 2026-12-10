@@ -1,133 +1,5 @@
-
-import java.util.Scanner;
 import java.io.File;
-
-public class Mergesort{
-public static void main(String args[])throws Exception{
-
-    Veiculo[] todos = LeitorCsv.ler("/tmp/veiculos.csv");
-    Veiculo[] selecionados = new Veiculo[500];
-    
-    int qtdVeiculos =0;
-    Scanner entrada = new Scanner(System.in);
-    
-    int id  = entrada.nextInt();
-    while (id != -1) { 
-	 int k=0;
-	 while(k<500 && todos[k].getId() != id){
-	 	k++;
-	 }
-     	 if(k<500){
-	 	selecionados[qtdVeiculos]=todos[k];	 
-		qtdVeiculos++;
-	}
-	id = entrada.nextInt();
-    }
-    entrada.close();
-    mergesort_ConsumoCidade(selecionados, 0, qtdVeiculos-1);
-    for(int i = 0; i<qtdVeiculos;i++){
-    System.out.println(selecionados[i].format());
-	}
-}
-
-
-
-
-
-
-
-
-
-public static void mergesort_ConsumoCidade(Veiculo[] vetor, int esq, int dir){
-
-	int meio=(esq+dir)/2;
-	if(esq<dir){
-	mergesort_ConsumoCidade(vetor, esq, meio);  // Divide o lado esquerdo do vetor ate sobrar so 1 elemento
-	mergesort_ConsumoCidade(vetor, meio+1, dir);// Divide o lado direito vetor ate sobrar so 1 elemento
-	intercalar(esq,meio,dir,vetor);			    // Ordena enquanto vai desempilhando
-	}
-
-}
-
-
-public static void intercalar(int esq, int meio, int dir, Veiculo vetor[]){
-
-	int qtdEsq = meio-esq+1;
-	int qtdDir =dir-meio;
-
-	Veiculo vetDir[] = new Veiculo[qtdDir];
-	Veiculo vetEsq[] = new Veiculo[qtdEsq];
-	//cria vetores com n posicoes
-
-	int iEsq, iDir, i;
-	
-	for (iEsq = 0; iEsq < qtdEsq; iEsq++) {
-    	    vetEsq[iEsq] = vetor[esq + iEsq];				//iEsq + esq faz com que o vetor vetEsq receba o valor de Vet[esq] na primeira posicao para qualquer valor de esq
-    	}
-	for (iDir = 0; iDir < qtdDir; iDir++) {
-        	vetDir[iDir] = vetor[meio+ 1 + iDir];			//iDir + meio + 1  faz com que o vetor vetDir receba o valor de Vet[meio+1] na primeira posicao para qualquer valor de meio
-
-
-	    }
-	iEsq=0;
-	iDir=0;
-	i=esq;							
-		
-	
-	while (iEsq < qtdEsq && iDir < qtdDir) {
-		    if (vetDir[iDir].getConsumoCidade() < vetEsq[iEsq].getConsumoCidade()) {
-	        	vetor[i] = vetDir[iDir];
-        		iDir++;
-    		} else if(vetDir[iDir].getConsumoCidade() > vetEsq[iEsq].getConsumoCidade()) {
-        		vetor[i] = vetEsq[iEsq];
-       			iEsq++;
-    		}else{
-			if(vetDir[iDir].getCategoria().compareTo(vetEsq[iEsq].getCategoria()) <= 0){
-				vetor[i]=vetDir[iDir];
-				iDir++;
-			}
-			else{
-			
-			vetor[i]=vetEsq[iEsq];
-				iEsq++;
-			}
-	
-		}
-
-    	i++;
-
-	}
-	while (iEsq < qtdEsq) {
-    		vetor[i] = vetEsq[iEsq];
-    		iEsq++;
-    		i++;
-	}
-	while (iDir < qtdDir) {
-	    vetor[i] = vetDir[iDir];
-	    iDir++;
-	    i++;
-	}
-
-}
-} 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+import java.util.Scanner;
 
 class Veiculo {
     private int id;
@@ -163,10 +35,6 @@ class Veiculo {
         this.turbo = false;
         this.dataRegistro = new Data();
     }
-    /*
-    O construtor vazio cria um veiculo com os numeros zerados, as strings vazias, o
-    arranjo de combustivel sem nenhuma posicao e uma Data padrao.
-    */
 
     public Veiculo(int id, String marca, String modelo, int ano, String categoria,
                    String[] combustivel, int cilindros, double cilindrada,
@@ -188,11 +56,6 @@ class Veiculo {
         this.turbo = turbo;
         this.dataRegistro = dataRegistro;
     }
-    /*
-    O construtor completo recebe os 15 atributos na mesma ordem do csv e guarda cada um
-    no atributo correspondente usando o this, ja que os parametros tem o mesmo nome dos
-    atributos.
-    */
 
     public int getId() { return id; }
     public String getMarca() { return marca; }
@@ -209,10 +72,6 @@ class Veiculo {
     public double getCo2() { return co2; }
     public boolean getTurbo() { return turbo; }
     public Data getDataRegistro() { return dataRegistro; }
-    /*
-    Os metodos get retornam o valor de cada atributo, ja que eles sao privados. O
-    veiculo nao tem sets porque ele nunca e alterado depois de criado.
-    */
 
     public static Veiculo parseVeiculo(String s) {
         String[] campos = s.split(",");
@@ -235,13 +94,6 @@ class Veiculo {
                 cilindrada, transmissao, tracao, consumoCidade, consumoEstrada,
                 co2, turbo, dataRegistro);
     }
-    /*
-    O metodo parseVeiculo recebe uma linha do csv e quebra ela nas virgulas com o split.
-    Depois converte cada posicao pro tipo certo: parseInt nos inteiros, parseDouble nos
-    reais e parseBoolean no turbo. O combustivel e quebrado de novo no ";" porque pode
-    ter mais de um, e a data e convertida pelo parseData da classe Data. No fim retorna
-    um veiculo novo com tudo preenchido.
-    */
 
     public String format() {
         String combustiveis = combustivel[0];
@@ -254,12 +106,6 @@ class Veiculo {
             transmissao, tracao, consumoCidade, consumoEstrada, co2, turbo,
             dataRegistro.format());
     }
-    /*
-    O metodo format primeiro junta os combustiveis em uma string so, separados por
-    virgula, comecando pelo primeiro e colocando a virgula antes de cada um dos outros.
-    Depois monta a linha do veiculo no formato pedido com o String.format, usando %.1f e
-    %.2f pras casas decimais e o format da data no ultimo campo.
-    */
 }
 
 class Data {
@@ -272,25 +118,16 @@ class Data {
         this.mes = 1;
         this.dia = 1;
     }
-    /*
-    O construtor vazio cria a data 01/01/0001.
-    */
 
     public Data(int ano, int mes, int dia) {
         this.ano = ano;
         this.mes = mes;
         this.dia = dia;
     }
-    /*
-    O construtor completo recebe ano, mes e dia e guarda cada um no seu atributo.
-    */
 
     public int getAno() { return ano; }
     public int getMes() { return mes; }
     public int getDia() { return dia; }
-    /*
-    Os metodos get retornam o ano, o mes e o dia da data.
-    */
 
     public static Data parseData(String s) {
         String[] dataNumeros = s.split("-");
@@ -299,20 +136,10 @@ class Data {
         int dia = Integer.parseInt(dataNumeros[2]);
         return new Data(ano, mes, dia);
     }
-    /*
-    O metodo parseData recebe a data no formato AAAA-MM-DD, quebra ela nos hifens com o
-    split e converte cada parte pra inteiro com o parseInt. Como a data vem com o ano
-    primeiro, a posicao 0 e o ano, a 1 e o mes e a 2 e o dia. Retorna uma Data nova com
-    esses valores.
-    */
 
     public String format() {
         return String.format("%02d/%02d/%04d", dia, mes, ano);
     }
-    /*
-    O metodo format retorna a data no formato DD/MM/AAAA. O %02d completa o dia e o mes
-    com zero a esquerda quando eles tem so um digito.
-    */
 }
 
 class LeitorCsv {
@@ -326,9 +153,66 @@ class LeitorCsv {
         arquivo.close();
         return veiculos;
     }
-    /*
-    O metodo ler abre o csv com um Scanner, descarta a primeira linha que e o cabecalho
-    e le as 500 linhas seguintes, transformando cada uma em veiculo com o parseVeiculo.
-    No fim fecha o arquivo e retorna o arranjo com todos os veiculos.
-    */
+}
+
+
+public class q2 {
+    public static void main(String[] args) throws Exception {
+        Veiculo[] veiculos = LeitorCsv.ler("/tmp/veiculos.csv");
+        Veiculo[] selecionados = new Veiculo[500];
+        int k = 0;
+        Scanner scan = new Scanner(System.in);
+
+        int id = scan.nextInt();
+        while (id != -1) {
+            int encontrado = 0;
+            for (int i = 0; i < veiculos.length && encontrado == 0; i++) {
+                if (veiculos[i].getId() == id) {
+                    selecionados[k] = veiculos[i];
+                    k++;
+                    encontrado = 1;
+                }
+            }
+            id = scan.nextInt();
+        }
+
+        ordenarParcial(selecionados, k, 10);
+
+        int quantidade = 10;
+        if (k < 10) {
+            quantidade = k;
+        }
+        for (int i = 0; i < quantidade; i++) {
+            System.out.println(selecionados[i].format());
+        }
+    }
+
+    public static void ordenarParcial(Veiculo[] array, int n, int k) {
+        int limite = k;
+        if (n < k) {
+            limite = n;
+        }
+
+        for (int i = 1; i < limite; i++) {
+            Veiculo temp = array[i];
+            int j = i - 1;
+            while (j >= 0 && array[j].getMarca().compareTo(temp.getMarca()) > 0) {
+                array[j + 1] = array[j];
+                j--;
+            }
+            array[j + 1] = temp;
+        }
+
+        for (int i = limite; i < n; i++) {
+            if (array[i].getMarca().compareTo(array[limite - 1].getMarca()) < 0) {
+                Veiculo temp = array[i];
+                int j = limite - 2;
+                while (j >= 0 && array[j].getMarca().compareTo(temp.getMarca()) > 0) {
+                    array[j + 1] = array[j];
+                    j--;
+                }
+                array[j + 1] = temp;
+            }
+        }
+    }
 }
