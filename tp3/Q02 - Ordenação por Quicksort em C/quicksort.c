@@ -1,23 +1,6 @@
 #include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 typedef struct Data {
     int dia;
@@ -157,3 +140,91 @@ Veiculo* lerCsv(char* caminhoArquivo, int* n) {
     return veiculos;
 }
 
+int comparar(Veiculo a, Veiculo b) {
+    int resp;
+    if (a.consumoEstrada < b.consumoEstrada) {
+        resp = -1;
+    } else if (a.consumoEstrada > b.consumoEstrada) {
+        resp = 1;
+    } else {
+        resp = strcmp(a.marca, b.marca);
+    }
+    return resp;
+}
+/*
+A funcao comparar olha primeiro o consumo na estrada e, se der empate, usa a marca.
+Retorna negativo, zero ou positivo, igual ao strcmp.
+*/
+
+void trocar(Veiculo* array, int i, int j) {
+    Veiculo temp = array[i];
+    array[i] = array[j];
+    array[j] = temp;
+}
+/*
+A funcao trocar troca os veiculos das posicoes i e j.
+*/
+
+void quicksort(Veiculo* array, int esq, int dir) {
+    if (esq < dir) {
+        int i = esq;
+        int j = dir;
+        Veiculo pivo = array[(esq + dir) / 2];
+        while (i <= j) {
+            while (comparar(array[i], pivo) < 0) {
+                i++;
+            }
+            while (comparar(array[j], pivo) > 0) {
+                j--;
+            }
+            if (i <= j) {
+                trocar(array, i, j);
+                i++;
+                j--;
+            }
+        }
+        quicksort(array, esq, j);
+        quicksort(array, i, dir);
+    }
+}
+/*
+A funcao quicksort usa o elemento do meio como pivo. O i anda da esquerda pra direita
+pulando quem e menor que o pivo e o j anda da direita pra esquerda pulando quem e maior.
+Quando os dois param, troca. Depois que eles se cruzam, ordena cada lado separado.
+*/
+
+int main() {
+    int n;
+    Veiculo* veiculos = lerCsv("/tmp/veiculos.csv", &n);
+    Veiculo* selecionados = malloc(500 * sizeof(Veiculo));
+    int qtd = 0;
+    int id;
+
+    scanf("%d", &id);
+    while (id != -1) {
+        int encontrado = 0;
+        for (int i = 0; i < n && !encontrado; i++) {
+            if (veiculos[i].id == id) {
+                selecionados[qtd] = veiculos[i];
+                qtd++;
+                encontrado = 1;
+            }
+        }
+        scanf("%d", &id);
+    }
+
+    quicksort(selecionados, 0, qtd - 1);
+
+    char linhaFormatada[400];
+    for (int i = 0; i < qtd; i++) {
+        formatVeiculo(selecionados[i], linhaFormatada);
+        printf("%s\n", linhaFormatada);
+    }
+
+    free(selecionados);
+    free(veiculos);
+}
+/*
+A funcao main le o csv e depois os ids ate o -1, guardando em selecionados os veiculos
+encontrados. Depois ordena com o quicksort e imprime cada um formatado.
+*/
